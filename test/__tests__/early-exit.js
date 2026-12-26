@@ -49,6 +49,14 @@ describe("throw error with --list-different + --write", () => {
   });
 });
 
+it.each(["content", "metadata"])("explains how to replace --cache-strategy %s", async (strategy) => {
+  const result = await runCli("", ["--cache-strategy", strategy]);
+  expect(result.status).toBe(1);
+  expect(result.stderr).toContain('Remove "--cache-strategy" and its value');
+  expect(result.stderr).toContain("Content-based caching is enabled by default");
+  expect(result.stderr).toContain('"--no-cache"');
+});
+
 describe("throw unsupported error with --file-info", () => {
   runCli("", [
     "--file-info",
