@@ -296,7 +296,7 @@ const makeWarnedPluggableBin = async (): Promise<Bin> => {
   }
 
   if (isString(args["cache-strategy"])) {
-    exit('The "--cache-strategy" option has been deleted, since the "metadata" strategy is no longer supported');
+    exit('Remove "--cache-strategy" and its value. Content-based caching is enabled by default. Use "--no-cache" to disable it.');
   }
 
   if (isBoolean(args["find-config-path"])) {
